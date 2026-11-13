@@ -12,10 +12,10 @@ Section 5 turns those results into a concrete shortlist: the **strongest 4-bit r
 
 All performance data was measured on physical GEEKOM units. **Device configurations, model filenames, and runtime settings are published with the results**; full launch commands are included where available, and anything not tested is marked as such rather than assumed.
 
-Full records for each device, including test commands, VRAM usage, and notes:
+Browse the [documentation index](./docs/README.md) for methodology, engine notes, and all benchmark reports. Device results:
 
-- A9 Mega 395 — [earlier llama.cpp archive](./docs/A9-Mega-395/) and [56 Strata measurements](./docs/A9-Mega-395/Qwen3.8-Flash-Next-Strata.md)
-- A9 Mega 388 — [test archive, including Strata Q4 and IQ3_S runs](./docs/A9-Mega-388/), and [IQ3_S performance summary](./docs/A9-Mega-388/Qwen3.8-Flash-Next-Strata.md)
+- A9 Mega 395 — [device benchmark index](./docs/A9-Mega-395) and [56 Strata measurements](./docs/A9-Mega-395/benchmarks/qwen3.8-flash-next-strata.md)
+- A9 Mega 388 — [test archive, including Strata Q4 and IQ3_S runs](./docs/A9-Mega-388), and [IQ3_S performance summary](./docs/A9-Mega-388/benchmarks/qwen3.8-flash-next-strata.md)
 
 This root README summarizes the benchmarks. Device-specific installation guides can be added to those folders when the setup steps have been verified.
 
@@ -35,7 +35,7 @@ Headline results for the models tested on the A9 Mega 395 and A9 Mega 388: **gen
 | Qwen3.8-27B `FP4-FAST` | 14.6 | 31.29 | 276.48 | 0.40 |
 | MiniCPM5-2B `Q4_K_M` | 1.56 | 103.10 | 1550.16 | 0.10 |
 
-Source: recorded test data in the device archives ([A9 Mega 395 Strata](./docs/A9-Mega-395/Qwen3.8-Flash-Next-Strata.md), [earlier A9 Mega 395 results](./docs/A9-Mega-395/), [A9 Mega 388](./docs/A9-Mega-388/)). The Qwen3.8-Flash-Next rows use Strata with MTP N=4; the other rows retain their earlier engine configurations. Figures are for single-device runs. Longer-context results are reported below.
+Source: recorded test data in the device archives ([A9 Mega 395 Strata](./docs/A9-Mega-395/benchmarks/qwen3.8-flash-next-strata.md), [395 benchmark index](./docs/A9-Mega-395), [A9 Mega 388](./docs/A9-Mega-388)). The Qwen3.8-Flash-Next rows use Strata with MTP N=4; the other rows retain their earlier engine configurations. Figures are for single-device runs. Longer-context results are reported below.
 
 ## Contents
 
@@ -142,7 +142,7 @@ The points are spaced evenly by measured setting for readability; their horizont
 | 64K | 31.9 | 1219 | 53.79 |
 | 128K | 33.2 | 1175 | 111.58 |
 
-At 128K, this Strata configuration delivers **2.15× the decode throughput** and **85% lower TTFT** than the earlier single-device llama.cpp Q4 run (15.45 tokens/s, 720.61 s TTFT). Engine, MTP implementation and depth, and memory handling differ, so this compares complete configurations. The [395 Strata report](./docs/A9-Mega-395/Qwen3.8-Flash-Next-Strata.md) also covers MTP-off baselines, SSD-backed Q4 (29.1 tokens/s at 128K), and the 83.6 GB IQ3_S model (37.2 tokens/s at 128K with memory-resident experts). IQ3_S is a separate quantization without a fidelity evaluation in this repository.
+At 128K, this Strata configuration delivers **2.15× the decode throughput** and **85% lower TTFT** than the earlier single-device llama.cpp Q4 run (15.45 tokens/s, 720.61 s TTFT). Engine, MTP implementation and depth, and memory handling differ, so this compares complete configurations. The [395 Strata report](./docs/A9-Mega-395/benchmarks/qwen3.8-flash-next-strata.md) also covers MTP-off baselines, SSD-backed Q4 (29.1 tokens/s at 128K), and the 83.6 GB IQ3_S model (37.2 tokens/s at 128K with memory-resident experts). IQ3_S is a separate quantization without a fidelity evaluation in this repository.
 
 ### 4.3 A9 Mega 388: Qwen3.8-Flash-Next and other 4-bit models
 
@@ -158,9 +158,9 @@ At 128K, this Strata configuration delivers **2.15× the decode throughput** and
 | 64K | 20.2 | 454 | 144.40 |
 | 128K | 19.9 | 423 | 309.91 |
 
-This configuration sustains **17.0–20.2 tokens/s** across the measured inputs without a second device. [Q4 measurements and launch command](./docs/A9-Mega-388/README.md#37-strata-ssd-resident-qwen38-flash-next-ud-q4_k_xlgguf-1114-gb-mtp-n4)
+This configuration sustains **17.0–20.2 tokens/s** across the measured inputs without a second device. [Q4 measurements and launch command](./docs/A9-Mega-388/benchmarks/qwen3.8-flash-next-strata.md#q4_k_xl-mtp-n4)
 
-The separate **83.6 GB GSQ-RCO-IQ3_S** Strata configuration reaches **24.7–31.3 tokens/s**, including **24.9 tokens/s at 128K** with **208.42 s TTFT**. It offers higher measured throughput with a different quantization; output quality has not been compared here. [388 IQ3_S report](./docs/A9-Mega-388/Qwen3.8-Flash-Next-Strata.md)
+The separate **83.6 GB GSQ-RCO-IQ3_S** Strata configuration reaches **24.7–31.3 tokens/s**, including **24.9 tokens/s at 128K** with **208.42 s TTFT**. It offers higher measured throughput with a different quantization; output quality has not been compared here. [388 IQ3_S report](./docs/A9-Mega-388/benchmarks/qwen3.8-flash-next-strata.md)
 
 #### Smaller 4-bit models
 
@@ -168,7 +168,7 @@ The recommended single-device `Qwen3.6-35B-A3B-UD-Q4_K_M` (22.7 GB, MTP N=2) was
 
 ![Line plot of A9 Mega 388 single-device decode rate: 68.03 tokens/s at 128 input tokens, 67.76 at 8K, 63.55 at 16K, 54.30 at 32K, 50.30 at 64K, 32.61 at 128K, and 21.66 at 256K.](docs/images/a9-mega-388-decode-rate.svg)
 
-The points are spaced evenly by measured setting for readability; their horizontal distances are not proportional to token count. At 256K, the model decoded at **21.66 tokens/s** with a **645.04 s** time to first token. The [A9 Mega 388 test archive](./docs/A9-Mega-388/) has the full measurements and single-device command.
+The points are spaced evenly by measured setting for readability; their horizontal distances are not proportional to token count. At 256K, the model decoded at **21.66 tokens/s** with a **645.04 s** time to first token. The [A9 Mega 388 test archive](./docs/A9-Mega-388) has the full measurements and single-device command.
 
 The table below summarizes three 4-bit models through 128K input tokens:
 
@@ -192,7 +192,7 @@ Corresponding time to first token (s):
 - 27B-class dense models drop to 5–10 tokens/s at long context, so they suit medium context lengths.
 - The tested 2B model (`MiniCPM5-2B-Q4_K_M`, a 1.56 GB file with reported VRAM usage of roughly 15–18 GB) reaches 103.10 tokens/s at 128 input tokens; its decode rate falls to 29.03 tokens/s at 128K.
 
-> **Scope note**: the [388 archive](./docs/A9-Mega-388/) records every tested configuration. Only the three 388 models listed in **Section 5.2** are promoted to the recommendation shortlist; the other configurations, including `Qwen3.8-27B-UD-Q4_K_XL` and the triple-node cascade, remain measured records.
+> **Scope note**: the [388 archive](./docs/A9-Mega-388) records every tested configuration. Only the three 388 models listed in **Section 5.2** are promoted to the recommendation shortlist; the other configurations, including `Qwen3.8-27B-UD-Q4_K_XL` and the triple-node cascade, remain measured records.
 
 ### 4.4 Other 4-bit models on the A9 Mega 395 (decode rate, tokens/s)
 
@@ -206,45 +206,18 @@ Corresponding time to first token (s):
 | --- | --- | --- | --- | --- | --- | --- |
 | Qwen3.8-27B-FP4-FAST | 0.40 | 23.56 | 51.11 | 118.52 | 306.21 | 865.62 |
 
-> **Scope note**: the 395 was also tested with the **2-bit** `DeepSeek-V4-Flash-0731-UD-Q2_K_XL` (96.8 GB, in single-device, dual-node cascade, and triple-node cascade deployments), which is not 4-bit, so it is not listed in this section. Within the 4-bit results, `Qwen3.8-Flash-Next-UD-Q4_K_XL` remains the primary recommendation in **Section 5.1**, while `Qwen3.8-27B-FP4-FAST` is kept as a measured record. Full records are in [`docs/A9-Mega-395/`](./docs/A9-Mega-395/).
+> **Scope note**: the 395 was also tested with the **2-bit** `DeepSeek-V4-Flash-0731-UD-Q2_K_XL` (96.8 GB, in single-device, dual-node cascade, and triple-node cascade deployments), which is not 4-bit, so it is not listed in this section. Within the 4-bit results, `Qwen3.8-Flash-Next-UD-Q4_K_XL` remains the primary recommendation in **Section 5.1**, while `Qwen3.8-27B-FP4-FAST` is kept as a measured record. Full records are in [`docs/A9-Mega-395/`](./docs/A9-Mega-395).
 
 ### 4.5 Reproduction commands
 
-<details>
-<summary>Strata: 395 — single device, memory-resident Qwen3.8-Flash-Next UD-Q4_K_XL, MTP N=4</summary>
+Recorded commands are maintained beside their measurements:
 
-```bash
-cd /home/user/Strata-0.2.2-100400 && source /home/user/strata-rocm100400/scripts/env-100400.sh && printf '%s\n' '{"exe":"/home/user/Strata-0.2.2-100400/build-halo-100400/strata","args":["--pack","/home/user/.local/share/strata/Strata-data/packs/unsloth-ud-q4_k_xl","--native","/home/user/mode/Qwen3.8-Flash-Next-UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf","--resident-experts","--expert-profile","/home/user/Strata-0.2.2-100400/data/expert-profile.bin","--expert-cache","auto","--prefill","auto","--spec","4","--spec-min-p","0.5","--suffix-draft","0","--mtp","/home/user/.local/share/strata/Strata-data/mtp/rt-official","--mtp-q4","all","--mtp-window","8192","--max-context","256000","--kv","int8","--ple-io","direct","--vram-reserve-mib","700"],"cwd":"/home/user/Strata-0.2.2-100400","tokenizer":"/home/user/.local/share/strata/Strata-data/packs/unsloth-ud-q4_k_xl/tokenizer","model_name":"qwen3.8-q4-resident-official-mtp","log":"strata-q4-resident-official-mtp.log","host":"127.0.0.1","lib_dirs":["/home/user/strata-rocm100400/lib/python3.12/site-packages/_rocm_sdk_devel/lib","/home/user/strata-rocm100400/lib/python3.12/site-packages/_rocm_sdk_libraries_gfx1151/lib"],"sampling":{"temperature":1.0,"top_p":0.95,"top_k":20},"env":{"STRATA_HIPBLASLT_TUNING":"/home/user/Strata-0.2.2-100400/tools/hip/gfx1151-hipblaslt-100400.txt","STRATA_IGPU_PROMPT_SET":"1","STRATA_PF_FUSED":"1","STRATA_HC_Q8":"1","STRATA_PF_SWITCH_MIN_T":"4096","STRATA_PREFILL_STREAM_MIN":"128","STRATA_PF_FUSED_KQ":"1","STRATA_PF_F16":"1","STRATA_REFILL_PARTS":"1","STRATA_SPEC_COUPLED":"1","STRATA_SPEC_GUMBEL":"1","STRATA_SPEC_DEPTH":"1"}}' | /home/user/strata-rocm100400/bin/python -m serve.server --engine strata --port 8082 --config /dev/stdin
-```
+- [395 Strata Q4 / IQ3_S, memory-resident and SSD-backed](./docs/A9-Mega-395/benchmarks/qwen3.8-flash-next-strata.md#full-measurements-and-launch-commands)
+- [388 Strata Q4 / IQ3_S, SSD-backed](./docs/A9-Mega-388/benchmarks/qwen3.8-flash-next-strata.md#q4_k_xl-mtp-n4)
+- [Earlier 395 llama.cpp Q4, single device](./docs/A9-Mega-395/benchmarks/qwen3.8-flash-next-llama-cpp.md#single-device)
+- [Earlier 388 llama.cpp Q4, dual-node](./docs/A9-Mega-388/benchmarks/qwen3.8-flash-next-llama-cpp.md#dual-node-cascade)
 
-</details>
-
-
-<details>
-<summary>Earlier llama.cpp configuration: 395 — single device, Qwen3.8-Flash-Next UD-Q4_K_XL</summary>
-
-```bash
-./llama-server -m /home/user/mode/Qwen3.8-Flash-Next-UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf -ngl 99 -c 256000 -b 4096 -ub 2048 -fa on -np 1 --host 127.0.0.1 --port 8080 --metrics -lv 4 -md /home/user/mode/Qwen3.8-Flash-Next-UD-Q4_K_XL/mtp-Qwen3.8-Flash-Next-Q4_K_M.gguf -ngld 99 --spec-type draft-mtp --spec-draft-n-max 2
-```
-
-</details>
-
-<details>
-<summary>Earlier llama.cpp configuration: 388 — dual-node cascade, Qwen3.8-Flash-Next UD-Q4_K_XL</summary>
-
-```bash
-# On the worker
-LD_LIBRARY_PATH="$PWD:$PWD/lib:$PWD/bin:$LD_LIBRARY_PATH" && ./ggml-rpc-server -H 192.168.10.10 -p 50052 -t 16
-
-# On the host (after starting the worker)
-./llama-server -m /home/user/Qwen3.8-Flash-Next-UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf -ngl 99 -c 256000 -b 2048 -ub 1024 -fa on -np 1 --rpc 192.168.10.10:50052 --host 127.0.0.1 --port 8080 --metrics -lv 4 -md /home/user/Qwen3.8-Flash-Next-UD-Q4_K_XL/mtp-Qwen3.8-Flash-Next-Q4_K_M.gguf -ngld 99 --spec-type draft-mtp --spec-draft-n-max 2
-```
-
-</details>
-
-For additional Strata settings, see the [395 runtime settings](./docs/A9-Mega-395/Qwen3.8-Flash-Next-Strata.md#runtime-settings-and-data-limits) and the [388 Q4 launch command](./docs/A9-Mega-388/README.md#37-strata-ssd-resident-qwen38-flash-next-ud-q4_k_xlgguf-1114-gb-mtp-n4). The llama.cpp commands above reproduce the earlier archived configurations.
-
-These are recorded test commands with machine-specific file paths and network addresses. Reproduction requires the corresponding model files, the matching Strata or llama.cpp build and dependencies, and paths and addresses appropriate to the test environment.
+Commands use recorded, machine-specific paths and network addresses. Match the engine build, dependencies, model files, and runtime settings, then adapt paths and addresses to your environment. See the [reproduction methodology](./docs/methodology.md#reproduction).
 
 ---
 
@@ -258,9 +231,9 @@ The 4-bit results in Section 4 reduce to a short, device-specific shortlist. Str
 | --- | --- | --- | --- |
 | Strongest model | `Qwen3.8-Flash-Next-UD-Q4_K_XL.gguf` | 111.4 GB | Single device, Strata memory-resident |
 
-With Strata and MTP N=4, the 395 runs this hundred-gigabyte-class 4-bit flagship **on a single device** (Section 4.2). It decodes at **37.7 tokens/s at 128 input tokens**, peaks at **42.4 tokens/s at 4K**, and reaches **33.2 tokens/s at 128K**. TTFT is **0.46 s at 128 tokens** and **111.58 s at 128K**. Memory readings and the separate SSD-backed configuration are detailed in the [395 Strata report](./docs/A9-Mega-395/Qwen3.8-Flash-Next-Strata.md).
+With Strata and MTP N=4, the 395 runs this hundred-gigabyte-class 4-bit flagship **on a single device** (Section 4.2). It decodes at **37.7 tokens/s at 128 input tokens**, peaks at **42.4 tokens/s at 4K**, and reaches **33.2 tokens/s at 128K**. TTFT is **0.46 s at 128 tokens** and **111.58 s at 128K**. Memory readings and the separate SSD-backed configuration are detailed in the [395 Strata report](./docs/A9-Mega-395/benchmarks/qwen3.8-flash-next-strata.md).
 
-**DeepSeek-V4-Flash-0731 is another competitive model choice** for the 395. Its `UD-Q2_K_XL` version (96.8 GB, 2-bit) was tested on a single device through 256K input tokens; it decoded at 14.71 tokens/s at 128 tokens, 9.71 tokens/s at 128K, and 7.16 tokens/s at 256K ([395 test archive](./docs/A9-Mega-395/)). It sits outside the 4-bit recommendation table, and this repository does not provide a head-to-head intelligence benchmark between it and Qwen3.8-Flash-Next.
+**DeepSeek-V4-Flash-0731 is another competitive model choice** for the 395. Its `UD-Q2_K_XL` version (96.8 GB, 2-bit) was tested on a single device through 256K input tokens; it decoded at 14.71 tokens/s at 128 tokens, 9.71 tokens/s at 128K, and 7.16 tokens/s at 256K ([395 test archive](./docs/A9-Mega-395)). It sits outside the 4-bit recommendation table, and this repository does not provide a head-to-head intelligence benchmark between it and Qwen3.8-Flash-Next.
 
 ### 5.2 A9 Mega 388 — three recommended models
 

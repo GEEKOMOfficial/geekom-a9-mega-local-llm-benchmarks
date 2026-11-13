@@ -42,6 +42,9 @@ The repository must remain private until every required item is complete.
 
 ## Repository readiness
 
+- [ ] Documentation links and workbook publication checks pass: `python scripts/validate-docs.py`.
+- [ ] Original test workbooks remain local, untracked, and absent from published links.
+- [ ] Device report indexes, measurement counts, CSV scope, and headline context lengths match the published reports.
 - [ ] Each device folder has a verified installation guide and quick start, linked from the root README.
 - [ ] Installation, start, stop, and uninstall instructions are present in the device guides.
 - [ ] Issue templates and support expectations are configured.
@@ -58,4 +61,3 @@ The repository must remain private until every required item is complete.
 - Brand/marketing approval:
 - Legal/license approval, if required:
 - Public release date:
-

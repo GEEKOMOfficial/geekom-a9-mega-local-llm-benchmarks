@@ -2,6 +2,8 @@
 
 Run the commands below from the repository root.
 
+To check documentation links and confirm that original workbooks are not tracked or linked from public pages, run `python scripts/validate-docs.py`. This check uses only the public repository files.
+
 ## Ubuntu 26.04 setup and downloads
 
 Run these commands on a **native Ubuntu 26.04 x86-64** A9 Mega after cloning this repository. Downloads are large; choose a disk with sufficient free space. The setup script installs system prerequisites, a local Hugging Face CLI virtual environment, and AMD ROCm 10.0.0. AMD's Ubuntu 26.04 guidance uses the inbox kernel driver for supported Ryzen APUs, so the script does not replace it with a DKMS driver. The benchmark archive records graphics driver `31.50.0.0`; check your actual driver and ROCm versions before comparing results. [AMD ROCm 10.0.0 installation guide](https://rocm.docs.amd.com/en/docs-10.0.0/install/rocm.html)
@@ -12,7 +14,7 @@ python3 scripts/download-models.py balanced lightweight
 python3 scripts/download-llama-cpp.py 388-balanced
 ```
 
-For the A9 Mega 395 flagship, run `python3 scripts/download-models.py flagship` and `python3 scripts/download-llama-cpp.py 395`. For the A9 Mega 388 dual-node flagship, download the flagship model on the host, install the same llama.cpp profile on **both** devices with `python3 scripts/download-llama-cpp.py 388-flagship`, and configure the worker address in the recorded launch command. The 388's 64 GB memory cannot host the 111.4 GB model alone.
+For the earlier llama.cpp A9 Mega 395 flagship configuration, run `python3 scripts/download-models.py flagship` and `python3 scripts/download-llama-cpp.py 395`. For the earlier A9 Mega 388 dual-node llama.cpp configuration, download the flagship model on the host, install the same llama.cpp profile on **both** devices with `python3 scripts/download-llama-cpp.py 388-flagship`, and configure the worker address in the recorded launch command. These scripts prepare those llama.cpp configurations. The newer [Strata configuration](../docs/A9-Mega-388/benchmarks/qwen3.8-flash-next-strata.md) runs the 111.4 GB model on a single 64 GB 388 using SSD-backed weights; the scripts do not install Strata or its required assets.
 
 Model downloads default to `models/`. The flagship directory contains four GGUF shards in `UD-Q4_K_XL/` and the draft model in `MTP/`. Point `-m` and `-md` at those paths when adapting the recorded commands. The script resolves and saves each Hugging Face repository's commit in `download-source.json` on first download, then reuses that commit on retries. Pass `--output /path/to/storage` to use another disk; `--dry-run` previews the selection without network access. `recommended` selects the three recommended models, while `all` also selects every optional model below and needs substantially more disk space.
 

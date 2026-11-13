@@ -18,7 +18,7 @@ Complete one copy of this template for each clean installation run.
 - Installed memory:
 - Allocated graphics memory, if configured:
 - SSD model and capacity:
-- Windows edition and build:
+- Operating system, version, and kernel/build:
 - BIOS version:
 - Graphics driver version:
 - NPU driver version:
@@ -53,7 +53,7 @@ Complete one copy of this template for each clean installation run.
 - Local browser UI opens successfully: Yes / No
 - Ten fixed prompts completed: Yes / No
 - Responses completed without interruption: Yes / No
-- Service works after Windows restart: Yes / No
+- Service works after system restart: Yes / No
 - Installed model works after internet is disconnected: Yes / No / Partially
 - Stop procedure works: Yes / No
 - Uninstall procedure works: Yes / No
@@ -105,4 +105,3 @@ For each issue, record:
 - Blocking issues:
 - Non-blocking limitations:
 - Steps in the guide that need clarification:
-
