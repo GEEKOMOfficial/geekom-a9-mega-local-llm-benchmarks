@@ -19,17 +19,17 @@ Benchmarks measured on physical GEEKOM A9 Mega 395 hardware. Select a report by 
 
 | Model | Engine | Deployment / configuration | Measurements | Report |
 | --- | --- | --- | ---: | --- |
-| Qwen3.8-Flash-Next IQ3_S / Q4_K_XL | Strata | Single device; memory-resident / SSD-backed; MTP N=4 / off | 56 | [Results and commands](./benchmarks/qwen3.8-flash-next-strata.md) |
+| Qwen3.8-Flash-Next Q4_K_XL | Strata | Single device; memory-resident / SSD-backed; MTP N=4 / off | 28 | [Results](./benchmarks/qwen3.8-flash-next-strata.md) |
 | Qwen3.8-Flash-Next Q4_K_XL | llama.cpp | Single device / dual-node; MTP N=2 | 12 | [Results and commands](./benchmarks/qwen3.8-flash-next-llama-cpp.md) |
 | DeepSeek-V4-Flash Q2_K_XL | llama.cpp | Single / dual / triple node | 18 | [Results and commands](./benchmarks/deepseek-v4-flash-llama-cpp.md) |
 | DeepSeek-V4-Flash IQ2 | DwarfStar / ds4 | Two-node pipeline | 5 | [Results and commands](./benchmarks/deepseek-v4-flash-dwarfstar.md) |
 | Qwen3.8-27B FP4-FAST | llama.cpp / q38rocm | Single device; MTP N=4 | 7 | [Results and commands](./benchmarks/qwen3.8-27b-q38rocm.md) |
 
-**Total: 98 measurements.** These are measured records, not a quality ranking. Recommendation choices remain in the root README.
+**Total: 70 measurements.** These are measured records, not a quality ranking. Recommendation choices remain in the root README.
 
 ## CSV snapshot scope
 
-[test-records.csv](./test-records.csv) contains the **37 earlier llama.cpp measurements**, including the q38rocm fork. It does not include the 56 Strata or five DwarfStar measurements. Those results and commands are published in their benchmark reports.
+[test-records.csv](./test-records.csv) contains the **37 earlier llama.cpp measurements**, including the q38rocm fork. It does not include the 28 Strata or five DwarfStar measurements. Those results are published in their benchmark reports.
 
 ## Reading and reproducing results
 

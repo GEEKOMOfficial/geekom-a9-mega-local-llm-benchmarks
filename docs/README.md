@@ -6,10 +6,10 @@ Start with the [root README](../README.md) for model recommendations and headlin
 
 | Device | Memory | Published measurements | Reports |
 | --- | --- | ---: | --- |
-| A9 Mega 395 | 128 GB | 98 | [Device configuration and benchmark index](./A9-Mega-395/README.md) |
+| A9 Mega 395 | 128 GB | 70 | [Device configuration and benchmark index](./A9-Mega-395/README.md) |
 | A9 Mega 388 | 64 GB | 63 | [Device configuration and benchmark index](./A9-Mega-388/README.md) |
 
-The 161 measurements include different quantizations, engines, deployments, and acceleration settings. They are not repeated samples of one identical test.
+The 133 measurements include different quantizations, engines, deployments, and acceleration settings. They are not repeated samples of one identical test.
 
 ## How to read the results
 

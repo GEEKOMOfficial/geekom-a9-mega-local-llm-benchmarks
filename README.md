@@ -14,7 +14,7 @@ All performance data was measured on physical GEEKOM units. **Device configurati
 
 Browse the [documentation index](./docs/README.md) for methodology, engine notes, and all benchmark reports. Device results:
 
-- A9 Mega 395 — [device benchmark index](./docs/A9-Mega-395) and [56 Strata measurements](./docs/A9-Mega-395/benchmarks/qwen3.8-flash-next-strata.md)
+- A9 Mega 395 — [device benchmark index](./docs/A9-Mega-395) and [28 Strata measurements](./docs/A9-Mega-395/benchmarks/qwen3.8-flash-next-strata.md)
 - A9 Mega 388 — [test archive, including Strata Q4 and IQ3_S runs](./docs/A9-Mega-388), and [IQ3_S performance summary](./docs/A9-Mega-388/benchmarks/qwen3.8-flash-next-strata.md)
 
 This root README summarizes the benchmarks. Device-specific installation guides can be added to those folders when the setup steps have been verified.
@@ -142,7 +142,7 @@ The points are spaced evenly by measured setting for readability; their horizont
 | 64K | 31.9 | 1219 | 53.79 |
 | 128K | 33.2 | 1175 | 111.58 |
 
-At 128K, this Strata configuration delivers **2.15× the decode throughput** and **85% lower TTFT** than the earlier single-device llama.cpp Q4 run (15.45 tokens/s, 720.61 s TTFT). Engine, MTP implementation and depth, and memory handling differ, so this compares complete configurations. The [395 Strata report](./docs/A9-Mega-395/benchmarks/qwen3.8-flash-next-strata.md) also covers MTP-off baselines, SSD-backed Q4 (29.1 tokens/s at 128K), and the 83.6 GB IQ3_S model (37.2 tokens/s at 128K with memory-resident experts). IQ3_S is a separate quantization without a fidelity evaluation in this repository.
+At 128K, this Strata configuration delivers **2.15× the decode throughput** and **85% lower TTFT** than the earlier single-device llama.cpp Q4 run (15.45 tokens/s, 720.61 s TTFT). Engine, MTP implementation and depth, and memory handling differ, so this compares complete configurations. The [395 Strata report](./docs/A9-Mega-395/benchmarks/qwen3.8-flash-next-strata.md) also covers MTP-off baselines and SSD-backed Q4 (29.1 tokens/s at 128K).
 
 ### 4.3 A9 Mega 388: Qwen3.8-Flash-Next and other 4-bit models
 
@@ -212,7 +212,6 @@ Corresponding time to first token (s):
 
 Recorded commands are maintained beside their measurements:
 
-- [395 Strata Q4 / IQ3_S, memory-resident and SSD-backed](./docs/A9-Mega-395/benchmarks/qwen3.8-flash-next-strata.md#full-measurements-and-launch-commands)
 - [388 Strata Q4 / IQ3_S, SSD-backed](./docs/A9-Mega-388/benchmarks/qwen3.8-flash-next-strata.md#q4_k_xl-mtp-n4)
 - [Earlier 395 llama.cpp Q4, single device](./docs/A9-Mega-395/benchmarks/qwen3.8-flash-next-llama-cpp.md#single-device)
 - [Earlier 388 llama.cpp Q4, dual-node](./docs/A9-Mega-388/benchmarks/qwen3.8-flash-next-llama-cpp.md#dual-node-cascade)
