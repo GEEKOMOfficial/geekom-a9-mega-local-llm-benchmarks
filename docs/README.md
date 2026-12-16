@@ -11,6 +11,10 @@ Start with the [root README](../README.md) for model recommendations and headlin
 
 The 133 measurements include different quantizations, engines, deployments, and acceleration settings. They are not repeated samples of one identical test.
 
+## Video generation
+
+- [Video-generation module](./video-generation/README.md) — MiniMax H3 2-step DWD text-to-video measurements on the A9 Mega 395; a separate workload from the LLM benchmarks
+
 ## How to read the results
 
 - [Methodology and metric definitions](./methodology.md)
