@@ -44,6 +44,7 @@ Source: recorded test data in the device archives ([A9 Mega 395 Strata](./docs/A
 3. [Conclusion: 4-bit is the sweet spot](#3-conclusion-4-bit-is-the-sweet-spot)
 4. [Measured 4-bit performance by device](#4-measured-4-bit-performance-by-device)
 5. [Recommended models by device](#5-recommended-models-by-device)
+6. [Video generation benchmarks](#6-video-generation-benchmarks)
 
 ---
 
@@ -247,6 +248,14 @@ With Strata and MTP N=4, the 395 runs this hundred-gigabyte-class 4-bit flagship
 Pick the higher-spec **A9 Mega 395** (128 GB) for the faster recorded Qwen3.8-Flash-Next Q4 configuration: **33.2 tokens/s at 128K** with Strata. The more cost-effective **A9 Mega 388** (64 GB) runs the same Q4 model with SSD offload at **19.9 tokens/s at 128K**, or its smaller 35B-A3B everyday model at **54.30 tokens/s at 32K**. The earlier dual-node llama.cpp deployment remains an archived option.
 
 > These conclusions apply only to the configurations recorded in this repository. Changing software versions, models, context length, or power profile may change the results, and data from a single device should not be generalized into guaranteed performance across all GEEKOM configurations.
+
+## 6. Video generation benchmarks
+
+A separate module records text-to-video measurements on the A9 Mega 395 with ComfyUI, piFlow v1.4.2, and MiniMax H3 under a 2-step DWD adapter:
+
+- 640x480 / 15 s / 362 frames completes in **136.15 s** (0.376 s/frame); the 2-step DWD run is **4.58x** (5 s) and **8.64x** (15 s) faster than the recorded 4-step conventional run in the controlled comparison.
+
+The [video-generation module index](./docs/video-generation/README.md) links the benchmark report, controlled before/after comparison, and deployment guide. Video generation is a separate workload from the LLM benchmarks in Sections 1–5 and their archives under `docs/A9-Mega-395/` and `docs/A9-Mega-388/`.
 
 ## Known limitations
 
